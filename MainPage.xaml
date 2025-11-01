@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Shaunebu.MAUI.FormsManager.Client.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:Shaunebu.MAUI.FormsManager.Client.ViewModels">
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="28"
+                HorizontalOptions="Center"
+                Text="Shaunebu.MAUI.FormsManager"
+                TextColor="#007BFF" />
+
+            <Label
+                FontSize="18"
+                HorizontalOptions="Center"
+                Text="Dynamic Forms Demo"
+                TextColor="#666" />
+
+            <Frame
+                Padding="20"
+                BackgroundColor="#F8F9FA"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="Available Forms:" />
+
+                    <Button
+                        BackgroundColor="#007BFF"
+                        Clicked="OnUserRegistrationClicked"
+                        FontSize="16"
+                        HeightRequest="50"
+                        Text="📝 User Registration Form"
+                        TextColor="White" />
+
+                    <Button
+                        BackgroundColor="#28A745"
+                        Clicked="OnContactFormClicked"
+                        FontSize="16"
+                        HeightRequest="50"
+                        Text="📋 Simple Contact Form"
+                        TextColor="White" />
+
+                    <Button
+                        BackgroundColor="#6C757D"
+                        Clicked="OnSettingsFormClicked"
+                        FontSize="16"
+                        HeightRequest="50"
+                        Text="⚙️ Settings Form"
+                        TextColor="White" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="16"
+                Text="Features:" />
+
+            <Frame
+                Padding="15"
+                BackgroundColor="#E7F3FF"
+                CornerRadius="8">
+                <VerticalStackLayout Spacing="8">
+                    <Label FontSize="14" Text="✓ Dynamic forms from JSON" />
+                    <Label FontSize="14" Text="✓ Full MVVM support" />
+                    <Label FontSize="14" Text="✓ Data binding and validation" />
+                    <Label FontSize="14" Text="✓ Command system" />
+                    <Label FontSize="14" Text="✓ Custom styling" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

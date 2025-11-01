@@ -1,0 +1,716 @@
+{
+  "name": "UltimateFormsDemo",
+  "title": "MAUI Ultimate Controls Gallery",
+  "versionInfo": {
+    "version": "3.0.0",
+    "createdDate": "2024-01-15T10:00:00Z",
+    "lastModified": "2024-01-20T14:30:00Z",
+    "author": "Shaunebu MAUI FormsManager",
+    "description": "Formulario demostrativo completo con todos los controles MAUI, sistema de plugins y versionado avanzado",
+    "changeLog": {
+      "added": [
+        "Sistema de plugins integrado",
+        "Historial y versionado de formularios",
+        "Controles de formas (Shapes)",
+        "WebView y BlazorWebView",
+        "Sistema de temas globales"
+      ],
+      "modified": [
+        "Mejorado sistema de validación",
+        "Optimizado rendimiento de CollectionView",
+        "Actualizados estilos de controles"
+      ],
+      "deprecated": [
+        "Controles legacy de Xamarin.Forms"
+      ],
+      "fixed": [
+        "Problema de bindings en iOS",
+        "Validación de email en modo offline"
+      ],
+      "breakingChanges": {
+        "v2_to_v3": "Cambio en estructura de plugins",
+        "migration": "Actualizar configuraciones de plugins a nuevo formato"
+      },
+      "migrationGuide": {
+        "v2_to_v3": "Los plugins ahora requieren assembly qualified name completo"
+      }
+    },
+    "metadata": {
+      "compatibility": "MAUI 8.0+",
+      "minSdkVersion": "21",
+      "targetFrameworks": [ "net8.0-android", "net8.0-ios", "net8.0-maccatalyst" ],
+      "requiredPermissions": [ "INTERNET", "ACCESS_NETWORK_STATE" ]
+    }
+  },
+  "plugins": [
+    {
+      "name": "RichTextEditor",
+      "type": "FormsManager.Demo.Plugins.RichTextEditorPlugin, FormsManager.Demo",
+      "enabled": true,
+      "config": {
+        "toolbar": [ "bold", "italic", "underline", "link" ],
+        "maxLength": 5000,
+        "allowImages": true
+      }
+    },
+    {
+      "name": "SignaturePad",
+      "type": "FormsManager.Demo.Plugins.SignaturePadPlugin, FormsManager.Demo",
+      "enabled": true,
+      "config": {
+        "strokeWidth": 2,
+        "strokeColor": "#000000",
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    {
+      "name": "AdvancedValidation",
+      "type": "FormsManager.Demo.Plugins.AdvancedValidationPlugin, FormsManager.Demo",
+      "enabled": true,
+      "config": {
+        "realTimeValidation": true,
+        "debounceMs": 300,
+        "showSuccessStates": true
+      }
+    }
+  ],
+  "style": {
+    "spacing": 15,
+    "padding": "20",
+    "theme": "Light",
+    "primaryColor": "#007BFF",
+    "secondaryColor": "#6C757D",
+    "fontFamily": "OpenSans",
+    "cornerRadius": 8
+  },
+  "sections": [
+    {
+      "title": "📝 Basic Input Controls",
+      "elements": [
+        {
+          "type": "Entry",
+          "name": "BasicEntry",
+          "properties": {
+            "placeholder": "This is an Entry control",
+            "text": "Initial text"
+          },
+          "bindings": {
+            "Text": {
+              "path": "BasicEntryText",
+              "mode": "TwoWay"
+            }
+          }
+        },
+        {
+          "type": "Editor",
+          "name": "BasicEditor",
+          "properties": {
+            "placeholder": "This is an Editor for multi-line text",
+            "heightrequest": 100,
+            "autosize": "TextChanges"
+          },
+          "bindings": {
+            "Text": {
+              "path": "BasicEditorText",
+              "mode": "TwoWay"
+            }
+          }
+        },
+        {
+          "type": "RichTextEditor",
+          "name": "RichContent",
+          "properties": {
+            "placeholder": "Rich text content with formatting...",
+            "heightrequest": 150
+          },
+          "bindings": {
+            "Text": {
+              "path": "RichContentText",
+              "mode": "TwoWay"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "✅ Selection Controls",
+      "elements": [
+        {
+          "type": "Picker",
+          "name": "BasicPicker",
+          "properties": {
+            "title": "Select an option",
+            "items": [ "Option 1", "Option 2", "Option 3" ]
+          },
+          "bindings": {
+            "SelectedIndex": {
+              "path": "PickerIndex",
+              "mode": "TwoWay"
+            }
+          }
+        },
+        {
+          "type": "DatePicker",
+          "name": "BasicDatePicker",
+          "properties": {
+            "format": "yyyy-MM-dd"
+          },
+          "bindings": {
+            "Date": {
+              "path": "SelectedDate",
+              "mode": "TwoWay"
+            }
+          }
+        },
+        {
+          "type": "TimePicker",
+          "name": "BasicTimePicker",
+          "bindings": {
+            "Time": {
+              "path": "SelectedTime",
+              "mode": "TwoWay"
+            }
+          }
+        },
+        {
+          "type": "CheckBox",
+          "name": "AcceptTerms",
+          "properties": {
+            "color": "#007BFF"
+          },
+          "bindings": {
+            "IsChecked": {
+              "path": "IsTermsAccepted",
+              "mode": "TwoWay"
+            }
+          }
+        },
+        {
+          "type": "Switch",
+          "name": "NotificationsSwitch",
+          "properties": {
+            "oncolor": "#4CAF50"
+          },
+          "bindings": {
+            "IsToggled": {
+              "path": "AreNotificationsEnabled",
+              "mode": "TwoWay"
+            }
+          }
+        },
+        {
+          "type": "RadioButton",
+          "name": "GenderMale",
+          "properties": {
+            "content": "Male",
+            "value": "male"
+          },
+          "bindings": {
+            "IsChecked": {
+              "path": "IsMaleSelected",
+              "mode": "TwoWay"
+            }
+          }
+        },
+        {
+          "type": "RadioButton",
+          "name": "GenderFemale",
+          "properties": {
+            "content": "Female",
+            "value": "female"
+          },
+          "bindings": {
+            "IsChecked": {
+              "path": "IsFemaleSelected",
+              "mode": "TwoWay"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "🎚️ Range Controls",
+      "elements": [
+        {
+          "type": "Slider",
+          "name": "VolumeSlider",
+          "properties": {
+            "minimum": 0,
+            "maximum": 100,
+            "value": 50
+          },
+          "bindings": {
+            "Value": {
+              "path": "VolumeLevel",
+              "mode": "TwoWay"
+            }
+          }
+        },
+        {
+          "type": "Stepper",
+          "name": "QuantityStepper",
+          "properties": {
+            "minimum": 0,
+            "maximum": 10,
+            "increment": 1
+          },
+          "bindings": {
+            "Value": {
+              "path": "Quantity",
+              "mode": "TwoWay"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "🔘 Buttons & Actions",
+      "elements": [
+        {
+          "type": "Button",
+          "name": "PrimaryButton",
+          "properties": {
+            "text": "Primary Action",
+            "backgroundcolor": "#007BFF",
+            "textcolor": "White",
+            "fontsize": 16
+          },
+          "command": {
+            "name": "PrimaryCommand"
+          },
+          "bindings": {
+            "Command": {
+              "path": "PrimaryCommand",
+              "mode": "OneWay"
+            }
+          }
+        },
+        {
+          "type": "Button",
+          "name": "SecondaryButton",
+          "properties": {
+            "text": "Secondary Action",
+            "backgroundcolor": "#6C757D",
+            "textcolor": "White"
+          },
+          "command": {
+            "name": "SecondaryCommand"
+          },
+          "bindings": {
+            "Command": {
+              "path": "SecondaryCommand",
+              "mode": "OneWay"
+            }
+          }
+        },
+        {
+          "type": "ImageButton",
+          "name": "ImageActionButton",
+          "properties": {
+            "source": "icon_settings.png",
+            "backgroundcolor": "Transparent"
+          },
+          "command": {
+            "name": "SettingsCommand"
+          }
+        }
+      ]
+    },
+    {
+      "title": "📊 Data Display",
+      "elements": [
+        {
+          "type": "Label",
+          "name": "InfoLabel",
+          "properties": {
+            "text": "This is a Label control with full capabilities",
+            "fontsize": 16,
+            "textcolor": "#333",
+            "fontattributes": "Bold"
+          }
+        },
+        {
+          "type": "Image",
+          "name": "SampleImage",
+          "properties": {
+            "source": "dotnet_bot.png",
+            "heightrequest": 100,
+            "aspect": "AspectFit"
+          }
+        },
+        {
+          "type": "ProgressBar",
+          "name": "LoadingProgress",
+          "properties": {
+            "progress": 0.65,
+            "progresscolor": "#4CAF50"
+          },
+          "bindings": {
+            "Progress": {
+              "path": "LoadingProgress",
+              "mode": "TwoWay"
+            }
+          }
+        },
+        {
+          "type": "ActivityIndicator",
+          "name": "LoadingIndicator",
+          "properties": {
+            "isrunning": true,
+            "color": "#007BFF"
+          },
+          "bindings": {
+            "IsRunning": {
+              "path": "IsLoading",
+              "mode": "TwoWay"
+            }
+          }
+        },
+        {
+          "type": "BoxView",
+          "name": "ColorBox",
+          "properties": {
+            "color": "#FF5722",
+            "heightrequest": 50,
+            "widthrequest": 100,
+            "cornerradius": 10
+          }
+        }
+      ]
+    },
+    {
+      "title": "🏗️ Layout Containers",
+      "elements": [
+        {
+          "type": "Frame",
+          "name": "ContentFrame",
+          "properties": {
+            "bordercolor": "#DDD",
+            "backgroundcolor": "#F9F9F9",
+            "cornerradius": 8,
+            "hasshadow": true,
+            "padding": 15
+          }
+        },
+        {
+          "type": "Border",
+          "name": "StyledBorder",
+          "properties": {
+            "strokecolor": "#007BFF",
+            "strokethickness": 2,
+            "padding": 10,
+            "backgroundcolor": "#F0F8FF"
+          }
+        },
+        {
+          "type": "ScrollView",
+          "name": "ScrollContainer",
+          "properties": {
+            "orientation": "Vertical"
+          }
+        },
+        {
+          "type": "FlexLayout",
+          "name": "FlexContainer",
+          "properties": {
+            "direction": "Row",
+            "wrap": "Wrap",
+            "justifycontent": "Start"
+          }
+        },
+        {
+          "type": "Grid",
+          "name": "SampleGrid",
+          "properties": {
+            "rowdefinitions": [ "Auto", "*", "50" ],
+            "columndefinitions": [ "*", "2*", "Auto" ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "🔍 Special Controls",
+      "elements": [
+        {
+          "type": "SearchBar",
+          "name": "ProductSearch",
+          "properties": {
+            "placeholder": "Search products...",
+            "backgroundcolor": "#FFF"
+          },
+          "bindings": {
+            "Text": {
+              "path": "SearchQuery",
+              "mode": "TwoWay"
+            }
+          }
+        },
+        {
+          "type": "RefreshView",
+          "name": "RefreshContainer",
+          "properties": {
+            "isrefreshing": false
+          },
+          "bindings": {
+            "IsRefreshing": {
+              "path": "IsRefreshing",
+              "mode": "TwoWay"
+            }
+          }
+        },
+        {
+          "type": "SwipeView",
+          "name": "SwipeItemDemo",
+          "properties": {
+            "threshold": 100
+          }
+        },
+        {
+          "type": "SignaturePad",
+          "name": "UserSignature",
+          "properties": {
+            "heightrequest": 150,
+            "backgroundcolor": "#FFFFFF"
+          },
+          "bindings": {
+            "SignatureData": {
+              "path": "SignatureImage",
+              "mode": "TwoWay"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "🔄 Collection Views",
+      "elements": [
+        {
+          "type": "CollectionView",
+          "name": "ItemsCollection",
+          "properties": {
+            "heightrequest": 200
+          },
+          "bindings": {
+            "ItemsSource": {
+              "path": "ItemsList",
+              "mode": "OneWay"
+            }
+          }
+        },
+        {
+          "type": "ListView",
+          "name": "ItemsList",
+          "properties": {
+            "heightrequest": 150,
+            "hasunevenrows": true
+          },
+          "bindings": {
+            "ItemsSource": {
+              "path": "SimpleItems",
+              "mode": "OneWay"
+            }
+          }
+        },
+        {
+          "type": "CarouselView",
+          "name": "ItemsCarousel",
+          "properties": {
+            "heightrequest": 200,
+            "isbounceenabled": true
+          },
+          "bindings": {
+            "ItemsSource": {
+              "path": "CarouselItems",
+              "mode": "OneWay"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "🎨 Shapes & Graphics",
+      "elements": [
+        {
+          "type": "Rectangle",
+          "name": "RedRectangle",
+          "properties": {
+            "fill": "#FF4444",
+            "stroke": "#CC0000",
+            "strokethickness": 2,
+            "heightrequest": 60,
+            "widthrequest": 100,
+            "radiusx": 10,
+            "radiusy": 10
+          }
+        },
+        {
+          "type": "Ellipse",
+          "name": "BlueEllipse",
+          "properties": {
+            "fill": "#4444FF",
+            "stroke": "#0000CC",
+            "strokethickness": 2,
+            "heightrequest": 60,
+            "widthrequest": 100
+          }
+        },
+        {
+          "type": "Line",
+          "name": "DiagonalLine",
+          "properties": {
+            "stroke": "#333333",
+            "strokethickness": 3,
+            "x1": 0,
+            "y1": 0,
+            "x2": 100,
+            "y2": 50
+          }
+        },
+        {
+          "type": "Polygon",
+          "name": "TriangleShape",
+          "properties": {
+            "fill": "#4CAF50",
+            "stroke": "#388E3C",
+            "strokethickness": 2,
+            "points": [
+              {
+                "x": 50,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 100
+              },
+              {
+                "x": 100,
+                "y": 100
+              }
+            ]
+          }
+        },
+        {
+          "type": "Path",
+          "name": "CustomPath",
+          "properties": {
+            "data": "M10,100 C100,0 200,200 300,100",
+            "stroke": "#FF6B35",
+            "strokethickness": 3,
+            "fill": "Transparent"
+          }
+        }
+      ]
+    },
+    {
+      "title": "🌐 Web & Advanced",
+      "elements": [
+        {
+          "type": "WebView",
+          "name": "SampleWebView",
+          "properties": {
+            "source": "https://learn.microsoft.com/dotnet/maui",
+            "heightrequest": 200
+          }
+        },
+        {
+          "type": "BlazorWebView",
+          "name": "BlazorContainer",
+          "properties": {
+            "heightrequest": 300
+          }
+        }
+      ]
+    },
+    {
+      "title": "📋 Form Actions",
+      "elements": [
+        {
+          "type": "Button",
+          "name": "SubmitAllButton",
+          "properties": {
+            "text": "💾 Save Form State",
+            "backgroundcolor": "#28A745",
+            "textcolor": "White",
+            "fontsize": 18,
+            "fontattributes": "Bold"
+          },
+          "command": {
+            "name": "SaveStateCommand"
+          },
+          "bindings": {
+            "Command": {
+              "path": "SaveStateCommand",
+              "mode": "OneWay"
+            }
+          }
+        },
+        {
+          "type": "Button",
+          "name": "LoadButton",
+          "properties": {
+            "text": "📂 Load Previous State",
+            "backgroundcolor": "#17A2B8",
+            "textcolor": "White"
+          },
+          "command": {
+            "name": "LoadStateCommand"
+          },
+          "bindings": {
+            "Command": {
+              "path": "LoadStateCommand",
+              "mode": "OneWay"
+            }
+          }
+        },
+        {
+          "type": "Button",
+          "name": "ResetButton",
+          "properties": {
+            "text": "🔄 Reset Form",
+            "backgroundcolor": "#DC3545",
+            "textcolor": "White"
+          },
+          "command": {
+            "name": "ResetCommand"
+          },
+          "bindings": {
+            "Command": {
+              "path": "ResetCommand",
+              "mode": "OneWay"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "commands": {
+    "PrimaryCommand": {
+      "name": "PrimaryAction"
+    },
+    "SecondaryCommand": {
+      "name": "SecondaryAction"
+    },
+    "SettingsCommand": {
+      "name": "OpenSettings"
+    },
+    "SaveStateCommand": {
+      "name": "SaveFormState"
+    },
+    "LoadStateCommand": {
+      "name": "LoadFormState"
+    },
+    "ResetCommand": {
+      "name": "ResetForm"
+    }
+  },
+  "autosave": {
+    "enabled": true,
+    "interval": 30000,
+    "strategy": "LocalStorage"
+  },
+  "analytics": {
+    "trackFieldInteractions": true,
+    "trackValidationErrors": true,
+    "trackFormCompletion": true
+  }
+}
